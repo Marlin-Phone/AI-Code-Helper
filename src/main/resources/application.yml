@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: ai-code-helper
+  profiles:
+    active: local
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        api-key: <Your-DashScope-API-Key>
+        model-name: qwen-plus
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
