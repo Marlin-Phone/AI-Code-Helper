@@ -24,4 +24,12 @@ public class AiCodeHelper {
         return aiMessage.text();
     }
 
+    // 简单对话 - 自定义用户信息
+    public String chatWithMessage(UserMessage userMessage){
+        ChatResponse chatResponse = qwenChatModel.chat(userMessage);
+        AiMessage aiMessage = chatResponse.aiMessage();
+        log.info("用户输入: {}, AI回复: {}", userMessage.toString(), aiMessage.toString());
+        return aiMessage.text();
+    }
+
 }
