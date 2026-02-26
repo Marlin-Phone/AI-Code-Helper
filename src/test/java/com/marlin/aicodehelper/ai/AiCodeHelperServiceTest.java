@@ -37,4 +37,11 @@ class AiCodeHelperServiceTest {
 //        }
         System.out.println(report);
     }
+
+    @Test
+    void chatWithRag(){
+        String userMessage = "你好，我是程序员marlin，怎么学习Maven？";
+        String result = aiCodeHelperService.chat(userMessage);
+        System.out.println(result);
+    }
 }
