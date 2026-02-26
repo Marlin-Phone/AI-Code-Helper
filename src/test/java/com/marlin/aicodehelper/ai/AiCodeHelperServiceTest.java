@@ -17,4 +17,24 @@ class AiCodeHelperServiceTest {
         String result = aiCodeHelperService.chat("你好，我是程序员marlin，你是谁？");
         System.out.println(result);
     }
+
+    @Test
+    void chatWithMemory(){
+        String result1 = aiCodeHelperService.chat("我是Marlin");
+        System.out.println(result1);
+        String result2 = aiCodeHelperService.chat("你还记得我吗？");
+        System.out.println(result2);
+    }
+
+    @Test
+    void chatForReport(){
+        String userMessage = "你好，我是程序员marlin，java初级程序员，帮我指定学习报告。";
+        AiCodeHelperService.Report report = aiCodeHelperService.chatForReport(userMessage);
+//        System.out.println("报告名称：" + report.name());
+//        System.out.println("建议列表：");
+//        for (String suggestion : report.suggestionList()) {
+//            System.out.println("- " + suggestion);
+//        }
+        System.out.println(report);
+    }
 }
