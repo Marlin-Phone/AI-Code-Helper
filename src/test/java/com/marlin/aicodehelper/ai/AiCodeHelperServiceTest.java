@@ -51,4 +51,12 @@ class AiCodeHelperServiceTest {
         String result = aiCodeHelperService.chat(userMessage);
         System.out.println(result);
     }
+
+    @Test
+    void chatWithMcp() {
+        // 使用 MCP 中的 echo 工具进行测试（假设 server-everything 包含该工具）
+        String userMessage = "请查看陕西科技大学的相关信息";
+        String result = aiCodeHelperService.chat(userMessage);
+        System.out.println(result);
+    }
 }
