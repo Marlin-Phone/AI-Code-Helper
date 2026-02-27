@@ -44,4 +44,11 @@ class AiCodeHelperServiceTest {
         String result = aiCodeHelperService.chat(userMessage);
         System.out.println(result);
     }
+
+    @Test
+    void chatWithTools() {
+        String userMessage = "告诉我牛客的主页面信息有哪些？请查询官网（https://nowcoder.com）信息后告诉我。";
+        String result = aiCodeHelperService.chat(userMessage);
+        System.out.println(result);
+    }
 }

@@ -1,5 +1,6 @@
 package com.marlin.aicodehelper.ai;
 
+import com.marlin.aicodehelper.ai.tools.InterviewQuestionTool;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
@@ -41,7 +42,7 @@ public class AiCodeHelperServiceFactory {
                 .chatMemoryProvider(memoryId ->
                         MessageWindowChatMemory.withMaxMessages(10)) // 每个会话独立存储
                 .contentRetriever(contentRetriever) // RAG 检索增强生成
-//                .tools(new InterviewQuestionTool()) // 工具调用
+                .tools(new InterviewQuestionTool()) // 工具调用
 //                .toolProvider(mcpToolProvider) // MCP 工具调用
                 .build();
         return aiCodeHelperService;
