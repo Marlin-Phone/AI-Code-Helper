@@ -1,14 +1,13 @@
 package com.marlin.aicodehelper.ai;
 
-import com.marlin.aicodehelper.ai.mcp.McpConfig;
 import com.marlin.aicodehelper.ai.tools.InterviewQuestionTool;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.service.tool.ToolProvider;
-import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
@@ -17,30 +16,19 @@ import org.springframework.context.annotation.Lazy;
 @Configuration
 public class AiCodeHelperServiceFactory {
 
-//    @Resource
-//    private ChatModel myQwenChatModel;
-
-//    @Resource
-//    private StreamingChatModel qwenStreamingChatModel;
-
-//    @Resource
-//    private ContentRetriever contentRetriever;
-
-//    @Resource
-//    private McpToolProvider mcpToolProvider;
-
     @Bean
     public AiCodeHelperService aiCodeHelperService(
             ChatModel myQwenChatModel,
             @Lazy ContentRetriever contentRetriever,
-            ToolProvider mcpToolProvider
+            ToolProvider mcpToolProvider,
+            StreamingChatModel qwenStreamingChatModel
     ) {
         // 会话记忆
         ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
         // 构造 AI Service
         AiCodeHelperService aiCodeHelperService = AiServices.builder(AiCodeHelperService.class)
                 .chatModel(myQwenChatModel)
-//                .streamingChatModel(qwenStreamingChatModel)
+                .streamingChatModel(qwenStreamingChatModel) // 流式输出
                 .chatMemory(chatMemory)
                 .chatMemoryProvider(memoryId ->
                         MessageWindowChatMemory.withMaxMessages(10)) // 每个会话独立存储
