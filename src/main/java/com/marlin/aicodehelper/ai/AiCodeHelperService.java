@@ -12,10 +12,10 @@ import java.util.List;
 @InputGuardrails({SafeInputGuardrail.class})
 public interface AiCodeHelperService {
     @SystemMessage(fromResource = "system-prompt.txt")
-    String chat(String userMessage);
+    String chat(@MemoryId int memoryId, @UserMessage String userMessage);
 
     @SystemMessage(fromResource = "system-prompt.txt")
-    Report chatForReport(String userMessage);
+    Report chatForReport(@MemoryId int memoryId, @UserMessage String userMessage);
 
     record Report(String name, List<String> suggestionList) {}
 

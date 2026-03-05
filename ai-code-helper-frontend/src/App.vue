@@ -72,7 +72,7 @@ const sendMessage = async () => {
   await scrollToBottom();
 
   try {
-    const url = `http://localhost:8081/api/chat?memoryId=${memoryId.value}&message=${encodeURIComponent(userMsg)}`;
+    const url = `http://localhost:11432/api/chat?memoryId=${memoryId.value}&message=${encodeURIComponent(userMsg)}`;
     const eventSource = new EventSource(url);
 
     eventSource.onmessage = (event) => {
